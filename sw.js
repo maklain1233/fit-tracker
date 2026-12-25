@@ -1,11 +1,11 @@
-const CACHE = 'fit-tracker-v11';
+const CACHE = 'fit-tracker-v12';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './phrases.js',
-  './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
