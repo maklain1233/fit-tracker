@@ -1,9 +1,11 @@
-const CACHE = 'fit-tracker-v12';
+const CACHE = 'fit-tracker-v20';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './phrases.js',
+  './foods.js',
+  './exercises.js',
   './icon-192.png',
   './icon-512.png'
 ];

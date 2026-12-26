@@ -12,6 +12,8 @@
     <link rel="icon" href="./icon-192.png" type="image/png">
     <link rel="apple-touch-icon" href="./icon-192.png">
     <script src="phrases.js"></script>
+    <script src="./foods.js"></script>
+    <script src="./exercises.js"></script>
     <style>
         :root {
             --bg: #0b0d14;
@@ -124,6 +126,12 @@
             min-width: 0;
         }
 
+        .brand-text {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+        }
+
         .brand-mark {
             width: 32px;
             height: 32px;
@@ -152,6 +160,9 @@
             font-size: 11px;
             color: var(--muted);
             font-weight: 400;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .icon-btn {
@@ -164,6 +175,7 @@
             align-items: center;
             justify-content: center;
             flex: none;
+            flex-shrink: 0;
             transition: background 0.15s, transform 0.1s;
         }
 
@@ -446,9 +458,9 @@
         .take-btn:active { transform: scale(0.95); }
 
         .ghost-btn {
-            width: 30px;
-            height: 30px;
-            border-radius: 8px;
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
             background: var(--surface-3);
             border: 1px solid var(--border);
             display: flex;
@@ -456,7 +468,13 @@
             justify-content: center;
             flex: none;
             color: var(--muted);
+            transition: color 0.15s, border-color 0.15s, background 0.15s;
         }
+
+        .ghost-btn:hover { color: var(--danger); border-color: rgba(255, 93, 108, 0.4); }
+        .ghost-btn:active { color: var(--danger); background: rgba(255, 93, 108, 0.12); }
+        .ghost-btn.plain:hover { color: var(--muted); border-color: var(--border); }
+        .ghost-btn.plain:active { color: var(--muted); background: var(--surface-3); }
 
         .ghost-btn svg { width: 15px; height: 15px; }
 
@@ -689,6 +707,27 @@
         }
         .ba-tag.before { background: rgba(90,162,255,0.85); }
         .ba-tag.after { background: rgba(53,208,165,0.85); }
+
+        .photo-del-btn {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: rgba(0, 0, 0, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: none;
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1;
+        }
+        .photo-del-btn:active { color: var(--danger); background: rgba(0, 0, 0, 0.75); }
+        .photo-del-btn svg { width: 16px; height: 16px; }
 
         .ba-slider {
             position: relative;
@@ -967,6 +1006,7 @@
             font-weight: 700;
             color: var(--accent);
             flex: none;
+            flex-shrink: 0;
             min-height: 40px;
         }
 
@@ -1151,6 +1191,14 @@
         .workout-ex:last-child { border-bottom: none; }
         .w-name { font-weight: 600; font-size: 13px; display: block; }
 
+        .workout-ex-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .workout-ex-head .w-name { flex: 1; min-width: 0; }
+
         .phrase-banner {
             position: fixed;
             left: 50%;
@@ -1174,6 +1222,194 @@
             z-index: 110;
         }
         .phrase-banner.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+        .card-title-actions { display: flex; align-items: center; gap: 8px; }
+        .food-open-btn {
+            min-height: 36px;
+            padding: 7px 12px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: var(--surface-3);
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+        .food-open-btn:active { background: var(--accent); color: #fff; }
+
+        .food-list {
+            max-height: 260px;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface-2);
+        }
+        .food-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            min-height: 44px;
+        }
+        .food-row:last-child { border-bottom: none; }
+        .food-row:active { background: var(--surface-3); }
+        .food-row-info { flex: 1; min-width: 0; }
+        .food-name { font-weight: 600; font-size: 14px; display: block; }
+        .food-kcal { font-size: 11px; color: var(--muted); }
+        .food-log-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .food-log-row:last-child { border-bottom: none; }
+        .food-log-info { flex: 1; min-width: 0; }
+        .food-log-name { font-weight: 600; font-size: 13px; display: block; }
+        .food-log-macros { font-size: 11px; color: var(--muted); }
+        .food-selected-row { display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 15px; }
+        .portion-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+        .portion-btns button {
+            flex: 1;
+            min-width: 58px;
+            min-height: 40px;
+            padding: 8px 6px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: var(--surface-3);
+            color: var(--text);
+            font-weight: 700;
+            font-size: 12px;
+        }
+        .portion-btns button:active { background: var(--accent); color: #fff; }
+        .food-preview {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            margin-bottom: 8px;
+        }
+        .fp-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; text-align: center; }
+        .fp-box .fp-n { font-size: 15px; font-weight: 700; color: var(--text); }
+        .fp-box .fp-l { font-size: 10px; color: var(--muted); text-transform: uppercase; }
+
+        @media (max-width: 480px) {
+            header {
+                gap: 6px;
+                padding: 10px 12px;
+                padding-top: calc(10px + env(safe-area-inset-top));
+            }
+            header .brand { gap: 8px; }
+            .brand-mark { width: 30px; height: 30px; }
+            .brand h1 { font-size: 15px; }
+            .brand small { font-size: 10px; }
+            .icon-btn { width: 40px; height: 40px; }
+            .streak {
+                padding: 6px 9px;
+                gap: 4px;
+                font-size: 12px;
+                min-height: 40px;
+            }
+        }
+
+        .ex-filters {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            gap: 8px;
+            padding-bottom: 4px;
+            margin-bottom: 8px;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-x;
+            scrollbar-width: none;
+        }
+        .ex-filters::-webkit-scrollbar { display: none; }
+        .ex-filters.ex-more {
+            -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
+            mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
+        }
+        .ex-filters button {
+            flex: none;
+            flex-shrink: 0;
+            white-space: nowrap;
+            min-height: 38px;
+            padding: 7px 13px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: var(--surface-3);
+            color: var(--muted);
+            font-weight: 700;
+            font-size: 12px;
+        }
+        .ex-filters button.active { background: var(--accent); border-color: transparent; color: #fff; }
+        .ex-results {
+            max-height: 260px;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface-2);
+            margin-bottom: 4px;
+        }
+        .ex-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            min-height: 44px;
+        }
+        .ex-row:last-child { border-bottom: none; }
+        .ex-row:active { background: var(--surface-3); }
+        .ex-name { font-weight: 600; font-size: 14px; }
+        .ex-group { font-size: 11px; color: var(--muted); flex: none; }
+
+        .gender-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 9px;
+            background: var(--surface-3);
+            border: 1px solid var(--border);
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 13px;
+        }
+        .help-btn {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--surface-3);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: -3px;
+            margin-left: 4px;
+        }
+        .help-btn:active { background: var(--accent); color: #fff; }
+        .activity-help {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.6;
+            margin: -4px 0 12px;
+        }
+        .activity-help b { color: var(--text); }
+        .btn-ghost.applied {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(124, 92, 255, 0.12);
+        }
     </style>
 </head>
 <body>
@@ -1185,7 +1421,7 @@
                         <path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>
                     </svg>
                 </div>
-                <div>
+                <div class="brand-text">
                     <h1>Фитнес Трекер</h1>
                     <small id="headerDate"></small>
                 </div>
@@ -1211,9 +1447,15 @@
                 <div class="card">
                     <div class="card-title">
                         <span>Питание</span>
-                        <button class="gear-btn" data-action="open-macros" title="Настроить видимость макросов">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                        </button>
+                        <span class="card-title-actions">
+                            <button class="gear-btn" data-action="undo-last" title="Отменить последнее добавление">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+                            </button>
+                            <button class="food-open-btn" data-action="open-food">+ Продукт / Блюдо</button>
+                            <button class="gear-btn" data-action="open-macros" title="Настроить видимость макросов">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                            </button>
+                        </span>
                     </div>
                     <div class="grid-2" id="macroGrid">
                         <div class="counter" data-macro="protein">
@@ -1272,6 +1514,20 @@
                                 <button data-action="macro-custom" data-macro="calories">Добавить</button>
                             </div>
                         </div>
+                        <div class="counter" data-macro="sugar">
+                            <div class="label">Сахар</div>
+                            <div class="value"><span id="sugarVal">0</span> <span>/ <span id="sugarGoal">0</span> г</span></div>
+                            <div class="bar"><i id="sugarBar"></i></div>
+                            <div class="actions">
+                                <button class="chip-btn" data-action="macro" data-macro="sugar" data-val="5">+5</button>
+                                <button class="chip-btn" data-action="macro" data-macro="sugar" data-val="10">+10</button>
+                                <button class="chip-btn" data-action="macro" data-macro="sugar" data-val="20">+20</button>
+                            </div>
+                            <div class="custom-row">
+                                <input type="number" id="sugarCustom" inputmode="decimal" placeholder="г" min="0">
+                                <button data-action="macro-custom" data-macro="sugar">Добавить</button>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="counter water water-row">
@@ -1292,6 +1548,48 @@
                 </div>
 
                 <div class="card">
+                    <button class="collap-head" data-action="toggle-collapse" data-target="foodLogBody">
+                        <span class="collap-title">Съедено сегодня</span>
+                        <span class="collap-meta" id="foodLogMeta">0</span>
+                        <span class="collap-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+                    </button>
+                    <div class="collap-body" id="foodLogBody" hidden>
+                        <div id="foodLogList"></div>
+                    </div>
+                </div>
+
+                <div class="card" id="femaleWidget" hidden>
+                    <button class="collap-head" data-action="toggle-collapse" data-target="cycleBody">
+                        <span class="collap-title">Цикл и самочувствие</span>
+                        <span class="collap-meta" id="cycleMeta">—</span>
+                        <span class="collap-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+                    </button>
+                    <div class="collap-body" id="cycleBody" hidden>
+                        <div class="row-2">
+                            <div class="field"><label>День цикла</label><input type="number" id="cycleDay" inputmode="numeric" min="0" placeholder="—"></div>
+                            <div class="field"><label>Фаза</label>
+                                <select id="cyclePhase">
+                                    <option value="">—</option>
+                                    <option value="follicular">Фолликулярная</option>
+                                    <option value="ovulation">Овуляция</option>
+                                    <option value="luteal">Лютеиновая</option>
+                                    <option value="pms">ПМС</option>
+                                    <option value="period">Менструация</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field"><label>Заметка</label><input type="text" id="cycleNote" placeholder="Самочувствие, сон, аппетит"></div>
+                        <label class="check-row"><input type="checkbox" id="retentionCheck"><span>Задержка воды / отёк</span></label>
+                        <div class="card-title" style="margin-top:12px"><span>Микронутриенты (личный лог)</span></div>
+                        <label class="check-row"><input type="checkbox" class="micro-check" data-micro="iron"><span>Железо</span></label>
+                        <label class="check-row"><input type="checkbox" class="micro-check" data-micro="vitD"><span>Витамин D</span></label>
+                        <label class="check-row"><input type="checkbox" class="micro-check" data-micro="omega3"><span>Омега-3</span></label>
+                        <label class="check-row"><input type="checkbox" class="micro-check" data-micro="magnesium"><span>Магний</span></label>
+                        <label class="check-row"><input type="checkbox" class="micro-check" data-micro="folate"><span>Фолиевая кислота</span></label>
+                    </div>
+                </div>
+
+                <div class="card">
                     <button class="collap-head" data-action="toggle-collapse" data-target="suppBody">
                         <span class="collap-title">Добавки</span>
                         <span class="collap-meta" id="suppMeta">0</span>
@@ -1300,18 +1598,6 @@
                     <div class="collap-body" id="suppBody" hidden>
                         <button class="add-btn" data-action="open-add-supp">+ Добавить добавку</button>
                         <div id="supplementList" style="margin-top:12px"></div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <button class="collap-head" data-action="toggle-collapse" data-target="mealBody">
-                        <span class="collap-title">Шаблоны питания</span>
-                        <span class="collap-meta" id="mealMeta">0</span>
-                        <span class="collap-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
-                    </button>
-                    <div class="collap-body" id="mealBody" hidden>
-                        <button class="add-btn" data-action="open-add-meal">+ Добавить шаблон</button>
-                        <div id="mealList" style="margin-top:12px"></div>
                     </div>
                 </div>
             </section>
@@ -1356,9 +1642,20 @@
                     <div class="card-title"><span>Новая тренировка</span></div>
                     <div class="field">
                         <label>Упражнение</label>
-                        <input type="text" id="exerciseInput" list="exerciseList" placeholder="Например: Жим лёжа" autocomplete="off">
-                        <datalist id="exerciseList"></datalist>
+                        <input type="text" id="exerciseInput" placeholder="Поиск или своё упражнение" autocomplete="off">
                     </div>
+                    <div class="ex-filters" id="exerciseFilters">
+                        <button data-filter="all" class="active">Все</button>
+                        <button data-filter="chest">Грудь</button>
+                        <button data-filter="back">Спина</button>
+                        <button data-filter="legs">Ноги</button>
+                        <button data-filter="shoulders">Плечи</button>
+                        <button data-filter="arms">Руки</button>
+                        <button data-filter="core">Пресс</button>
+                        <button data-filter="cardio">Кардио</button>
+                    </div>
+                    <div class="ex-results" id="exerciseResults"></div>
+                    <button class="repeat-btn" id="btnAddCustomExercise" data-action="add-custom-exercise" hidden style="margin-top:8px">+ Добавить «…»</button>
                     <div class="autofill-hint" id="autofillHint"></div>
                     <button class="repeat-btn" id="btnRepeatLast" data-action="repeat-last" hidden>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
@@ -1423,6 +1720,41 @@
                     </div>
                 </div>
 
+                <div class="card" id="maleWidget" hidden>
+                    <button class="collap-head" data-action="toggle-collapse" data-target="strengthBody">
+                        <span class="collap-title">Сила и восстановление</span>
+                        <span class="collap-meta" id="strengthMeta">1ПМ</span>
+                        <span class="collap-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+                    </button>
+                    <div class="collap-body" id="strengthBody" hidden>
+                        <div class="field"><label>Упражнение</label>
+                            <select id="liftSelect">
+                                <option value="bench">Жим лёжа</option>
+                                <option value="squat">Приседания</option>
+                                <option value="deadlift">Становая тяга</option>
+                                <option value="pullup">Подтягивания</option>
+                            </select>
+                        </div>
+                        <div class="row-2">
+                            <div class="field"><label>Рабочий вес (кг)</label><input type="number" id="liftWeight" inputmode="decimal" min="0" placeholder="0"></div>
+                            <div class="field"><label>Повторения</label><input type="number" id="liftReps" inputmode="numeric" min="0" placeholder="0"></div>
+                        </div>
+                        <div class="food-preview" id="liftResult">Введите вес и повторения.</div>
+                        <div class="field" style="margin-top:10px"><label>Отдых между подходами</label>
+                            <select id="restPreset">
+                                <option value="60">60 с (лёгкий)</option>
+                                <option value="120" selected>120 с (силовой)</option>
+                                <option value="180">180 с (тяжёлый)</option>
+                                <option value="240">240 с (1ПМ)</option>
+                            </select>
+                        </div>
+                        <div class="card-title" style="margin-top:12px"><span>Рекомпозиция · высокий белок</span></div>
+                        <p class="welcome-body" style="font-size:12px;margin:0">Дефицит 300–500 ккал, белок 1.8–2.2 г/кг, силовые 3–4× в неделю, прогрессия нагрузки. Сон 7–9 ч.</p>
+                        <div class="card-title" style="margin-top:12px"><span>Сменные добавки (к пробуждению)</span></div>
+                        <div id="shiftSuppPresets" style="margin-top:6px"></div>
+                    </div>
+                </div>
+
                 <div class="card">
                     <div class="card-title"><span>История</span></div>
                     <div id="sessionList"></div>
@@ -1443,11 +1775,65 @@
                         </div>
                         <div class="row-2">
                             <div class="field"><label>Грудь (см)</label><input type="number" id="mChest" inputmode="decimal" placeholder="0" min="0"></div>
+                            <div class="field"><label>Плечи (см)</label><input type="number" id="mShoulders" inputmode="decimal" placeholder="0" min="0"></div>
+                        </div>
+                        <div class="row-2">
+                            <div class="field"><label>Бицепс (см)</label><input type="number" id="mBiceps" inputmode="decimal" placeholder="0" min="0"></div>
                             <div class="field"><label>Рука (см)</label><input type="number" id="mArm" inputmode="decimal" placeholder="0" min="0"></div>
                         </div>
+                        <label class="check-row" id="mRetentionRow" hidden><input type="checkbox" id="mRetention"><span>Задержка воды / отёк</span></label>
                         <button class="btn-primary" id="btnSaveMeasure" style="width:100%;padding:13px;border-radius:var(--radius-sm);font-weight:700;font-size:14px">Сохранить замер</button>
                     </div>
                     <div id="deltaSummary" style="margin-top:14px"></div>
+                </div>
+
+                <div class="card">
+                    <button class="collap-head" data-action="toggle-collapse" data-target="bodyCalcBody">
+                        <span class="collap-title">Калькуляторы тела</span>
+                        <span class="collap-meta">BMR · % жира</span>
+                        <span class="collap-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+                    </button>
+                    <div class="collap-body" id="bodyCalcBody" hidden>
+                        <div class="field"><label>Пол</label><span class="gender-badge" id="calcGenderBadge">—</span></div>
+                        <div class="row-2">
+                            <div class="field"><label>Возраст (лет)</label><input type="number" id="cAge" inputmode="numeric" min="0"></div>
+                            <div class="field"><label>Рост (см)</label><input type="number" id="cHeight" inputmode="numeric" min="0"></div>
+                        </div>
+                        <div class="field"><label>Вес (кг)</label><input type="number" id="cWeight" inputmode="decimal" min="0"></div>
+                        <div class="field">
+                            <label>Активность <button class="help-btn" data-action="toggle-activity-help">?</button></label>
+                            <select id="cActivity">
+                                <option value="sedentary">Сидячая</option>
+                                <option value="light">Лёгкая</option>
+                                <option value="moderate" selected>Средняя</option>
+                                <option value="high">Высокая</option>
+                                <option value="athlete">Очень высокая</option>
+                            </select>
+                        </div>
+                        <div class="activity-help" id="activityHelp" hidden>
+                            <b>Сидячая</b> — офисная работа, почти без движения.<br>
+                            <b>Лёгкая</b> — прогулки, активность 1–3 раза в неделю.<br>
+                            <b>Средняя</b> — тренировки 3–5 раз в неделю.<br>
+                            <b>Высокая</b> — интенсивные тренировки 6–7 раз в неделю.<br>
+                            <b>Очень высокая</b> — тяжёлый физический труд / спортсмен.
+                        </div>
+                        <div class="field"><label>Цель</label>
+                            <select id="cGoal">
+                                <option value="cut">Дефицит (−20%)</option>
+                                <option value="recomp">Рекомпозиция (0%)</option>
+                                <option value="gain">Набор (+10%)</option>
+                            </select>
+                        </div>
+                        <div class="food-preview" id="calcResult" style="margin-top:4px"></div>
+
+                        <div class="card-title" style="margin-top:16px"><span>Процент жира (US Navy)</span></div>
+                        <div class="row-2">
+                            <div class="field"><label>Шея (см)</label><input type="number" id="fNeck" inputmode="decimal" min="0"></div>
+                            <div class="field"><label>Талия (см)</label><input type="number" id="fWaist" inputmode="decimal" min="0"></div>
+                        </div>
+                        <div class="field" id="fHipWrap" hidden><label>Бёдра (см)</label><input type="number" id="fHip" inputmode="decimal" min="0"></div>
+                        <div class="food-preview" id="fatResult" style="margin-top:4px"></div>
+                    </div>
                 </div>
 
                 <div class="card">
@@ -1501,7 +1887,7 @@
         <nav>
             <button class="nav-btn active" data-tab="today">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-                <span>Сегодня</span>
+                <span>Питание</span>
             </button>
             <button class="nav-btn" data-tab="workouts">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>
@@ -1528,12 +1914,25 @@
             <div class="field"><label>Цель — калории (ккал/день)</label><input type="number" id="gCalories" min="0"></div>
             <div class="field"><label>Цель — жиры (г/день)</label><input type="number" id="gFat" min="0"></div>
             <div class="field"><label>Цель — углеводы (г/день)</label><input type="number" id="gCarbs" min="0"></div>
+            <div class="field"><label>Цель — сахар (г/день)</label><input type="number" id="gSugar" min="0"></div>
             <div class="field"><label>Цель — вода (мл/день)</label><input type="number" id="gWater" min="0"></div>
+            <div class="card-title" style="margin-top:18px"><span>Профиль</span></div>
+            <div class="seg" id="genderToggle">
+                <button data-gender="male">Мужской</button>
+                <button data-gender="female">Женский</button>
+                <button data-gender="unspecified">Не указано</button>
+            </div>
+            <div class="row-2" style="margin-top:12px">
+                <div class="field"><label>Возраст (лет)</label><input type="number" id="pAge" min="0"></div>
+                <div class="field"><label>Рост (см)</label><input type="number" id="pHeight" min="0"></div>
+            </div>
+            <button class="btn-ghost" id="btnApplyGoals" data-action="apply-gender-goals" style="width:100%;min-height:44px;padding:10px;border-radius:var(--radius-sm);font-weight:700;font-size:13px;margin-top:6px">Применить рекомендации пола к целям</button>
             <div class="card-title" style="margin-top:18px"><span>Видимость макросов</span></div>
             <label class="check-row"><input type="checkbox" class="macro-hide-check" data-macro="protein"><span>Скрыть белок</span></label>
             <label class="check-row"><input type="checkbox" class="macro-hide-check" data-macro="calories"><span>Скрыть калории</span></label>
             <label class="check-row"><input type="checkbox" class="macro-hide-check" data-macro="fat"><span>Скрыть жиры</span></label>
             <label class="check-row"><input type="checkbox" class="macro-hide-check" data-macro="carbs"><span>Скрыть углеводы</span></label>
+            <label class="check-row"><input type="checkbox" class="macro-hide-check" data-macro="sugar"><span>Скрыть сахар</span></label>
             <div class="modal-actions">
                 <button class="btn-ghost" data-action="close-modal" data-modal="modalSettings">Отмена</button>
                 <button class="btn-primary" data-action="save-settings">Сохранить</button>
@@ -1546,13 +1945,79 @@
     <div class="modal-backdrop" id="modalMacros">
         <div class="modal">
             <h2>Видимость макросов</h2>
-            <p class="welcome-body" style="font-size:13px">Отметьте макросы, которые нужно скрыть из раздела «Сегодня».</p>
+            <p class="welcome-body" style="font-size:13px">Отметьте макросы, которые нужно скрыть из раздела «Питание».</p>
             <label class="check-row"><input type="checkbox" class="macro-hide-check" data-macro="protein"><span>Скрыть белок</span></label>
             <label class="check-row"><input type="checkbox" class="macro-hide-check" data-macro="calories"><span>Скрыть калории</span></label>
             <label class="check-row"><input type="checkbox" class="macro-hide-check" data-macro="fat"><span>Скрыть жиры</span></label>
             <label class="check-row"><input type="checkbox" class="macro-hide-check" data-macro="carbs"><span>Скрыть углеводы</span></label>
+            <label class="check-row"><input type="checkbox" class="macro-hide-check" data-macro="sugar"><span>Скрыть сахар</span></label>
             <div class="modal-actions">
                 <button class="btn-primary" data-action="close-modal" data-modal="modalMacros">Готово</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="modalFood">
+        <div class="modal">
+            <h2>Продукт / Блюдо</h2>
+            <div class="seg" id="foodTabs" style="margin-bottom:14px">
+                <button data-ftab="products" class="active">Продукты</button>
+                <button data-ftab="meals">Мои блюда / Шаблоны</button>
+            </div>
+            <div id="foodProductsPane">
+            <div class="field">
+                <label>Поиск</label>
+                <input type="text" id="foodSearch" placeholder="Например: банан, гречка, курица" autocomplete="off">
+            </div>
+            <div class="food-list" id="foodList"></div>
+
+            <div id="foodSelectedBox" style="display:none;margin-top:14px">
+                <div class="field">
+                    <label>Выбрано</label>
+                    <div class="food-selected-row"><span id="foodSelectedName">—</span><button class="ghost-btn" data-action="clear-food" title="Сбросить">×</button></div>
+                </div>
+                <div class="field">
+                    <label>Вес (г)</label>
+                    <input type="number" id="foodWeight" inputmode="decimal" value="100" min="1">
+                </div>
+                <div class="portion-btns">
+                    <button data-action="food-portion" data-portion="50">50 г</button>
+                    <button data-action="food-portion" data-portion="100">100 г</button>
+                    <button data-action="food-portion" data-portion="150">150 г</button>
+                    <button data-action="food-portion" data-portion="200">200 г</button>
+                    <button data-action="food-portion" data-portion="default" id="foodDefaultPortion" hidden>1 шт / порция</button>
+                </div>
+                <div class="food-preview" id="foodPreview"></div>
+                <button class="btn-primary" data-action="add-food" style="width:100%">Добавить в дневник</button>
+            </div>
+
+            <div class="custom-food-section" style="margin-top:16px">
+                <button class="add-btn" data-action="toggle-custom-food">+ Свой продукт</button>
+                <div id="customFoodForm" hidden style="margin-top:10px">
+                    <div class="field"><label>Название</label><input type="text" id="cfName" placeholder="Например: Протеиновый коктейль"></div>
+                    <div class="row-2">
+                        <div class="field"><label>Ккал / 100 г</label><input type="number" id="cfKcal" inputmode="decimal" min="0" placeholder="0"></div>
+                        <div class="field"><label>Порция (г), опц.</label><input type="number" id="cfPortion" inputmode="decimal" min="0" placeholder="0"></div>
+                    </div>
+                    <div class="row-2">
+                        <div class="field"><label>Белок (г)</label><input type="number" id="cfProtein" inputmode="decimal" min="0" placeholder="0"></div>
+                        <div class="field"><label>Жиры (г)</label><input type="number" id="cfFat" inputmode="decimal" min="0" placeholder="0"></div>
+                    </div>
+                    <div class="row-2">
+                        <div class="field"><label>Углеводы (г)</label><input type="number" id="cfCarbs" inputmode="decimal" min="0" placeholder="0"></div>
+                        <div class="field"><label>Сахар (г)</label><input type="number" id="cfSugar" inputmode="decimal" min="0" placeholder="0"></div>
+                    </div>
+                    <button class="btn-primary" data-action="save-custom-food" style="width:100%">Сохранить продукт</button>
+                </div>
+            </div>
+
+            <div class="card-title" style="margin-top:18px"><span>Сегодня в дневнике</span></div>
+            <div id="todayFoodList"></div>
+            </div>
+            <div id="foodMealsPane" hidden>
+                <div id="mealList"></div>
+                <button class="add-btn" data-action="save-today-as-meal" style="margin-top:12px">Сохранить сегодня как шаблон</button>
+                <button class="add-btn" data-action="open-add-meal" style="margin-top:8px">+ Создать шаблон блюда</button>
             </div>
         </div>
     </div>
@@ -1590,12 +2055,13 @@
 
     <div class="modal-backdrop" id="modalMeal">
         <div class="modal">
-            <h2>Шаблон питания</h2>
+            <h2>Шаблон блюда</h2>
             <div class="field"><label>Название</label><input type="text" id="mlName" placeholder="Например: Завтрак"></div>
-            <div class="row-2">
-                <div class="field"><label>Белок (г)</label><input type="number" id="mlProtein" min="0" placeholder="0"></div>
-                <div class="field"><label>Калории (ккал)</label><input type="number" id="mlCalories" min="0" placeholder="0"></div>
-            </div>
+            <div class="field"><label>Ингредиент</label><input type="text" id="mlSearch" placeholder="Поиск продукта" autocomplete="off"></div>
+            <div class="food-list" id="mlFoodList"></div>
+            <div class="field" style="margin-top:10px"><label>Вес (г)</label><input type="number" id="mlWeight" inputmode="decimal" value="100" min="1"></div>
+            <button class="btn-primary" data-action="add-meal-ingredient" style="width:100%">+ Добавить ингредиент</button>
+            <div id="mlItems" style="margin-top:12px"></div>
             <div class="modal-actions">
                 <button class="btn-ghost" data-action="close-modal" data-modal="modalMeal">Отмена</button>
                 <button class="btn-primary" data-action="save-meal">Сохранить</button>
@@ -1607,8 +2073,8 @@
     'use strict';
 
     const DB_NAME = 'fit-tracker-db';
-    const DB_VERSION = 3;
-    const STORES = ['settings', 'supplements', 'meals', 'logs', 'sessions', 'measurements', 'photos', 'cardio', 'workouts'];
+    const DB_VERSION = 5;
+    const STORES = ['settings', 'supplements', 'meals', 'logs', 'sessions', 'measurements', 'photos', 'cardio', 'workouts', 'foods', 'exercises'];
 
     const BLOCKS = [
         { id: 'wake', label: 'Утро / Подъём' },
@@ -1626,12 +2092,33 @@
         { id: 'protein', label: 'Белок', unit: 'г', short: 'белок г' },
         { id: 'fat', label: 'Жиры', unit: 'г', short: 'жиры г' },
         { id: 'carbs', label: 'Углеводы', unit: 'г', short: 'углев. г' },
-        { id: 'calories', label: 'Калории', unit: 'ккал', short: 'ккал' }
+        { id: 'calories', label: 'Калории', unit: 'ккал', short: 'ккал' },
+        { id: 'sugar', label: 'Сахар', unit: 'г', short: 'сахар г' }
     ];
 
     let db = null;
-    let goals = { protein: 150, calories: 2500, fat: 70, carbs: 300, water: 2500 };
+    let goals = { protein: 150, calories: 2500, fat: 70, carbs: 300, sugar: 50, water: 2500 };
     let hiddenMacros = [];
+    let customFoods = [];
+    let foodListCache = [];
+    let selectedFood = null;
+    let lastMacroOp = null;
+    let gender = 'unspecified';
+    let profile = { age: 30, height: 175 };
+    let goalsApplied = false;
+
+    const EX_GROUPS = { chest: 'Грудь', back: 'Спина', legs: 'Ноги', shoulders: 'Плечи', biceps: 'Бицепс', triceps: 'Трицепс', core: 'Пресс / Кор', cardio: 'Кардио / Улица', other: 'Другое' };
+    let customExercises = [];
+    let exFilter = 'all';
+    let mlIngredientList = [];
+    let mlSelectedFood = null;
+    let mlListCache = [];
+
+    const GENDER_RECOMMENDATIONS = {
+        male: { goals: { protein: 180, calories: 2800, fat: 75, carbs: 350, sugar: 50, water: 3000 } },
+        female: { goals: { protein: 120, calories: 2000, fat: 60, carbs: 230, sugar: 40, water: 2500 } },
+        unspecified: { goals: { protein: 150, calories: 2500, fat: 70, carbs: 300, sugar: 50, water: 2500 } }
+    };
 
     let timerMode = 'countdown';
     let timerDuration = 60;
@@ -1747,18 +2234,31 @@
         const as = await get('settings', 'activeSession');
         if (as && as.value && as.value.startedAt) activeSession = as.value;
         else activeSession = null;
+        const gn = await get('settings', 'gender');
+        if (gn && gn.value) gender = gn.value;
+        const pr = await get('settings', 'profile');
+        if (pr && pr.value) profile = Object.assign(profile, pr.value);
     }
 
     async function saveSettings() {
         await put('settings', { id: 'goals', value: goals });
         await put('settings', { id: 'hiddenMacros', value: hiddenMacros });
+        await put('settings', { id: 'gender', value: gender });
+        await put('settings', { id: 'profile', value: profile });
     }
 
     async function getTodayLog() {
         const key = dateKey();
         let log = await get('logs', key);
         if (!log) {
-            log = { id: key, protein: 0, calories: 0, fat: 0, carbs: 0, water: 0, events: [] };
+            log = { id: key, protein: 0, calories: 0, fat: 0, carbs: 0, sugar: 0, water: 0, events: [], foodLog: [] };
+            await put('logs', log);
+            return log;
+        }
+        if (!Array.isArray(log.foodLog)) {
+            const foodEvents = (log.events || []).filter(e => e.type === 'food');
+            log.foodLog = foodEvents.map(e => ({ id: e.id, name: e.name, grams: e.grams, kcal: e.kcal, protein: e.protein, fat: e.fat, carbs: e.carbs, sugar: e.sugar, timestamp: e.ts || Date.now() }));
+            log.events = (log.events || []).filter(e => e.type !== 'food');
             await put('logs', log);
         }
         return log;
@@ -1780,6 +2280,164 @@
         document.querySelectorAll('.macro-hide-check').forEach(cb => {
             cb.checked = hiddenMacros.includes(cb.dataset.macro);
         });
+    }
+
+    function syncGenderToggle() {
+        document.querySelectorAll('#genderToggle button').forEach(b => {
+            b.classList.toggle('active', b.dataset.gender === gender);
+        });
+    }
+
+    function updateCalcGenderBadge() {
+        const el = document.getElementById('calcGenderBadge');
+        if (!el) return;
+        const labels = { male: 'Мужской', female: 'Женский', unspecified: 'Не указано' };
+        el.textContent = labels[gender] || 'Не указано';
+    }
+
+    function updateGoalsApplyButton() {
+        const btn = document.getElementById('btnApplyGoals');
+        if (!btn) return;
+        if (goalsApplied) {
+            btn.textContent = '✓ Применено';
+            btn.classList.add('applied');
+        } else {
+            btn.textContent = 'Применить рекомендации пола к целям';
+            btn.classList.remove('applied');
+        }
+    }
+
+    function resetGoalsApplied() {
+        if (!goalsApplied) return;
+        goalsApplied = false;
+        updateGoalsApplyButton();
+    }
+
+    async function renderBodyCalc() {
+        updateCalcGenderBadge();
+        document.getElementById('cAge').value = profile.age;
+        document.getElementById('cHeight').value = profile.height;
+        const list = (await all('measurements')).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+        if (list.length) {
+            const latest = list[list.length - 1];
+            document.getElementById('cWeight').value = latest.weight != null ? latest.weight : '';
+            document.getElementById('fWaist').value = latest.waist != null ? latest.waist : '';
+        }
+        updateCalcResult();
+        updateFatResult();
+    }
+
+    const ACTIVITY_MULT = { sedentary: 1.2, light: 1.375, moderate: 1.55, high: 1.725, athlete: 1.9 };
+    const GOAL_MULT = { cut: 0.8, recomp: 1.0, gain: 1.1 };
+
+    function calcBMR() {
+        const age = parseFloat(document.getElementById('cAge').value);
+        const height = parseFloat(document.getElementById('cHeight').value);
+        const weight = parseFloat(document.getElementById('cWeight').value);
+        if (isNaN(age) || isNaN(height) || isNaN(weight) || weight <= 0) return null;
+        const g = gender;
+        let bmr;
+        if (g === 'male') bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+        else if (g === 'female') bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+        else bmr = 10 * weight + 6.25 * height - 5 * age - 78;
+        return bmr;
+    }
+
+    function updateCalcResult() {
+        const el = document.getElementById('calcResult');
+        const bmr = calcBMR();
+        if (!bmr) { el.innerHTML = '<div class="empty">Введите возраст, рост и вес.</div>'; return; }
+        const mult = ACTIVITY_MULT[document.getElementById('cActivity').value] || 1.55;
+        const goal = GOAL_MULT[document.getElementById('cGoal').value] || 1.0;
+        const weight = parseFloat(document.getElementById('cWeight').value);
+        const tdee = bmr * mult;
+        const target = Math.round(tdee * goal);
+        const protein = Math.round(weight * (goal < 1 ? 2.0 : 1.8));
+        el.innerHTML = '<div class="fp-grid" style="grid-template-columns:repeat(3,1fr)">'
+            + '<div class="fp-box"><div class="fp-n">' + Math.round(bmr) + '</div><div class="fp-l">BMR</div></div>'
+            + '<div class="fp-box"><div class="fp-n">' + Math.round(tdee) + '</div><div class="fp-l">поддерж. ккал</div></div>'
+            + '<div class="fp-box"><div class="fp-n">' + target + '</div><div class="fp-l">цель ккал</div></div>'
+            + '</div><div class="empty" style="padding:6px;font-size:12px">Белок ≈ ' + protein + ' г/день</div>';
+    }
+
+    function updateFatResult() {
+        const el = document.getElementById('fatResult');
+        const neck = parseFloat(document.getElementById('fNeck').value);
+        const waist = parseFloat(document.getElementById('fWaist').value);
+        const g = gender;
+        const hipWrap = document.getElementById('fHipWrap');
+        if (g === 'female') {
+            hipWrap.hidden = false;
+            const hip = parseFloat(document.getElementById('fHip').value);
+            if (isNaN(neck) || isNaN(waist) || isNaN(hip) || neck <= 0 || waist <= 0 || hip <= 0) { el.innerHTML = '<div class="empty">Введите шею, талию и бёдра.</div>'; return; }
+            const bf = 495 / (1.29579 - 0.35004 * Math.log10(waist + hip - neck) + 0.22100 * Math.log10(170)) - 450;
+            el.innerHTML = '<div class="fp-grid"><div class="fp-box"><div class="fp-n">' + Math.round(bf * 10) / 10 + '%</div><div class="fp-l">жир</div></div></div>';
+        } else {
+            hipWrap.hidden = true;
+            if (isNaN(neck) || isNaN(waist) || neck <= 0 || waist <= 0) { el.innerHTML = '<div class="empty">Введите шею и талию.</div>'; return; }
+            const bf = 495 / (1.0324 - 0.19077 * Math.log10(waist - neck) + 0.15456 * Math.log10(170)) - 450;
+            el.innerHTML = '<div class="fp-grid"><div class="fp-box"><div class="fp-n">' + Math.round(bf * 10) / 10 + '%</div><div class="fp-l">жир</div></div></div>';
+        }
+    }
+
+    async function renderGenderWidgets() {
+        const femaleWidget = document.getElementById('femaleWidget');
+        const maleWidget = document.getElementById('maleWidget');
+        if (femaleWidget) femaleWidget.hidden = gender !== 'female';
+        if (maleWidget) maleWidget.hidden = gender !== 'male';
+        const retentionRow = document.getElementById('mRetentionRow');
+        if (retentionRow) retentionRow.hidden = gender !== 'female';
+        if (gender === 'female') await renderCycleWidget();
+        if (gender === 'male') renderStrengthWidget();
+    }
+
+    async function renderCycleWidget() {
+        const log = await getTodayLog();
+        document.getElementById('cycleDay').value = log.cycleDay != null ? log.cycleDay : '';
+        document.getElementById('cyclePhase').value = log.cyclePhase || '';
+        document.getElementById('cycleNote').value = log.cycleNote || '';
+        document.getElementById('retentionCheck').checked = !!log.retention;
+        document.querySelectorAll('.micro-check').forEach(cb => {
+            cb.checked = !!(log.micro && log.micro[cb.dataset.micro]);
+        });
+        const day = log.cycleDay != null ? 'День ' + log.cycleDay : '—';
+        document.getElementById('cycleMeta').textContent = day;
+    }
+
+    function renderStrengthWidget() {
+        const wrap = document.getElementById('shiftSuppPresets');
+        const presets = [
+            { name: 'Креатин', block: 'wake' },
+            { name: 'Электролиты', block: 'wake' },
+            { name: 'Кофеин', block: 'wake' }
+        ];
+        wrap.innerHTML = presets.map(p => '<div class="supp-item"><div class="info"><div class="name">' + p.name + '</div><div class="sub">к пробуждению</div></div>'
+            + '<button class="take-btn" data-action="add-shift-supp" data-name="' + esc(p.name) + '">+ Добавить</button></div>').join('');
+    }
+
+    function updateLiftResult() {
+        const el = document.getElementById('liftResult');
+        const w = parseFloat(document.getElementById('liftWeight').value);
+        const r = parseFloat(document.getElementById('liftReps').value);
+        if (isNaN(w) || isNaN(r) || w <= 0 || r <= 0) { el.innerHTML = 'Введите вес и повторения.'; return; }
+        const oneRM = Math.round(w * (1 + r / 30));
+        const volume = Math.round(w * r);
+        el.innerHTML = '<div class="fp-grid"><div class="fp-box"><div class="fp-n">' + oneRM + '</div><div class="fp-l">1ПМ (кг)</div></div>'
+            + '<div class="fp-box"><div class="fp-n">' + volume + '</div><div class="fp-l">объём (кг)</div></div></div>';
+    }
+
+    async function saveCycleWidget() {
+        const log = await getTodayLog();
+        const day = parseInt(document.getElementById('cycleDay').value, 10);
+        log.cycleDay = isNaN(day) ? null : day;
+        log.cyclePhase = document.getElementById('cyclePhase').value || null;
+        log.cycleNote = document.getElementById('cycleNote').value || null;
+        log.retention = !!document.getElementById('retentionCheck').checked;
+        const micro = {};
+        document.querySelectorAll('.micro-check').forEach(cb => { micro[cb.dataset.micro] = cb.checked; });
+        log.micro = micro;
+        await put('logs', log);
+        document.getElementById('cycleMeta').textContent = log.cycleDay != null ? 'День ' + log.cycleDay : '—';
     }
 
     async function refreshStreak() {
@@ -1817,7 +2475,8 @@
         setBar('waterBar', log.water, goals.water);
 
         await renderSupplements(log);
-        await renderMeals();
+        await renderFoodLogBlock();
+        await renderGenderWidgets();
         await refreshStreak();
     }
 
@@ -1852,21 +2511,195 @@
         wrap.innerHTML = html;
     }
 
+    function mealItems(meal) {
+        if (Array.isArray(meal.items) && meal.items.length) return meal.items;
+        return [{ name: meal.name, grams: 100, kcal: meal.calories || 0, protein: meal.protein || 0, fat: 0, carbs: 0, sugar: 0 }];
+    }
+
+    function mealTotals(meal) {
+        let kcal = 0, protein = 0, fat = 0, carbs = 0, sugar = 0;
+        mealItems(meal).forEach(it => {
+            kcal += it.kcal || 0; protein += it.protein || 0; fat += it.fat || 0; carbs += it.carbs || 0; sugar += it.sugar || 0;
+        });
+        return { kcal: Math.round(kcal), protein: round1(protein), fat: round1(fat), carbs: round1(carbs), sugar: round1(sugar), count: mealItems(meal).length };
+    }
+
     async function renderMeals() {
         const meals = (await all('meals')).sort((a, b) => (a.ts || 0) - (b.ts || 0));
-        document.getElementById('mealMeta').textContent = meals.length;
         const wrap = document.getElementById('mealList');
+        if (!wrap) return;
         if (!meals.length) {
-            wrap.innerHTML = '<div class="empty">Шаблонов нет. Создайте свой пресет — например, «Завтрак».</div>';
+            wrap.innerHTML = '<div class="empty">Шаблонов нет. Нажмите «Сохранить сегодня как шаблон» или создайте новое блюдо.</div>';
             return;
         }
         let html = '';
         meals.forEach(m => {
+            const t = mealTotals(m);
             html += '<div class="meal-item"><div class="info"><div class="name">' + esc(m.name) + '</div>'
-                + '<div class="sub">' + m.protein + ' г белка · ' + m.calories + ' ккал</div></div>'
+                + '<div class="sub">' + t.count + ' ингр. · ' + t.kcal + ' ккал · Б ' + t.protein + '</div></div>'
                 + '<button class="tap" data-action="take-meal" data-id="' + esc(m.id) + '">Добавить</button>'
                 + '<button class="ghost-btn" data-action="del-meal" data-id="' + esc(m.id) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div>';
         });
+        wrap.innerHTML = html;
+    }
+
+    function round1(n) {
+        return Math.round(n * 10) / 10;
+    }
+
+    function combinedFoodList() {
+        const builtin = (typeof FOODS !== 'undefined' ? FOODS : []);
+        return builtin.map(f => Object.assign({}, f, { _custom: false }))
+            .concat(customFoods.map(f => Object.assign({}, f, { _custom: true })));
+    }
+
+    function renderMealFoodList(query) {
+        const q = (query || '').trim().toLowerCase();
+        const combined = combinedFoodList();
+        const filtered = q ? combined.filter(f => (f.name || '').toLowerCase().includes(q)) : combined;
+        mlListCache = filtered.slice(0, 30);
+        const wrap = document.getElementById('mlFoodList');
+        if (!wrap) return;
+        if (!mlListCache.length) { wrap.innerHTML = '<div class="empty">Ничего не найдено.</div>'; return; }
+        let html = '';
+        mlListCache.forEach((f, i) => {
+            html += '<div class="food-row' + (mlSelectedFood && mlSelectedFood === f ? ' selected' : '') + '" data-action="select-meal-food" data-index="' + i + '">'
+                + '<div class="food-row-info"><span class="food-name">' + esc(f.name) + '</span>'
+                + '<span class="food-kcal">' + f.kcal + ' ккал / 100 г</span></div></div>';
+        });
+        wrap.innerHTML = html;
+    }
+
+    function renderMealItems() {
+        const wrap = document.getElementById('mlItems');
+        if (!wrap) return;
+        if (!mlIngredientList.length) { wrap.innerHTML = ''; return; }
+        let html = '';
+        mlIngredientList.forEach((it, i) => {
+            html += '<div class="food-row"><div class="food-row-info"><span class="food-name">' + esc(it.name) + '</span>'
+                + '<span class="food-kcal">' + it.grams + ' г · ' + it.kcal + ' ккал</span></div>'
+                + '<button class="ghost-btn" data-action="remove-meal-ingredient" data-index="' + i + '">×</button></div>';
+        });
+        wrap.innerHTML = html;
+    }
+
+    function renderExerciseResults() {
+        const q = document.getElementById('exerciseInput').value.trim().toLowerCase();
+        const builtin = (typeof EXERCISES !== 'undefined' ? EXERCISES : []);
+        const combined = builtin.concat(customExercises.map(e => ({ name: e.name, group: e.group || 'other', _custom: true })));
+        const filtered = combined.filter(ex => {
+            if (exFilter !== 'all') {
+                const g = ex.group;
+                if (exFilter === 'arms') { if (g !== 'biceps' && g !== 'triceps') return false; }
+                else if (g !== exFilter) return false;
+            }
+            if (q && !(ex.name || '').toLowerCase().includes(q)) return false;
+            return true;
+        });
+        const results = filtered.slice(0, 30);
+        const wrap = document.getElementById('exerciseResults');
+        const addBtn = document.getElementById('btnAddCustomExercise');
+        const typed = document.getElementById('exerciseInput').value.trim();
+        const exact = typed && combined.some(ex => (ex.name || '').toLowerCase() === typed.toLowerCase());
+        if (typed && !exact) {
+            addBtn.hidden = false;
+            addBtn.textContent = '+ Добавить «' + typed + '»';
+        } else {
+            addBtn.hidden = true;
+        }
+        if (!results.length) { wrap.innerHTML = ''; return; }
+        let html = '';
+        results.forEach(ex => {
+            html += '<div class="ex-row" data-action="select-exercise" data-name="' + esc(ex.name) + '">'
+                + '<span class="ex-name">' + esc(ex.name) + '</span>'
+                + '<span class="ex-group">' + (EX_GROUPS[ex.group] || 'Другое') + '</span></div>';
+        });
+        wrap.innerHTML = html;
+    }
+
+    function renderFoodList(query) {
+        const q = (query || '').trim().toLowerCase();
+        const combined = combinedFoodList();
+        const filtered = q ? combined.filter(f => (f.name || '').toLowerCase().includes(q)) : combined;
+        foodListCache = filtered.slice(0, 40);
+        const wrap = document.getElementById('foodList');
+        if (!foodListCache.length) {
+            wrap.innerHTML = '<div class="empty">Ничего не найдено.</div>';
+            return;
+        }
+        let html = '';
+        foodListCache.forEach((f, i) => {
+            html += '<div class="food-row" data-action="select-food" data-index="' + i + '">'
+                + '<div class="food-row-info"><span class="food-name">' + esc(f.name) + '</span>'
+                + '<span class="food-kcal">' + f.kcal + ' ккал / 100 г</span></div>'
+                + (f._custom ? '<button class="ghost-btn" data-action="del-custom-food" data-id="' + esc(f.id) + '" title="Удалить">×</button>' : '')
+                + '</div>';
+        });
+        wrap.innerHTML = html;
+    }
+
+    function selectFood(f) {
+        selectedFood = f;
+        document.getElementById('foodSelectedName').textContent = f.name;
+        document.getElementById('foodSelectedBox').style.display = 'block';
+        document.getElementById('foodWeight').value = 100;
+        document.getElementById('foodDefaultPortion').hidden = !f.defaultPortionGrams;
+        updateFoodPreview();
+    }
+
+    function updateFoodPreview() {
+        const el = document.getElementById('foodPreview');
+        const f = selectedFood;
+        if (!f) { el.innerHTML = ''; return; }
+        const g = parseFloat(document.getElementById('foodWeight').value);
+        const k = (isNaN(g) || g <= 0) ? 0 : g / 100;
+        const kcal = Math.round(f.kcal * k);
+        const protein = round1(f.protein * k);
+        const fat = round1(f.fat * k);
+        const carbs = round1(f.carbs * k);
+        const sugar = round1(f.sugar * k);
+        el.innerHTML = '<div class="fp-grid">'
+            + '<div class="fp-box"><div class="fp-n">' + kcal + '</div><div class="fp-l">ккал</div></div>'
+            + '<div class="fp-box"><div class="fp-n">' + protein + '</div><div class="fp-l">б</div></div>'
+            + '<div class="fp-box"><div class="fp-n">' + fat + '</div><div class="fp-l">ж</div></div>'
+            + '<div class="fp-box"><div class="fp-n">' + carbs + '</div><div class="fp-l">у</div></div>'
+            + '<div class="fp-box"><div class="fp-n">' + sugar + '</div><div class="fp-l">сахар</div></div>'
+            + '</div>';
+    }
+
+    async function renderTodayFoodList() {
+        const log = await getTodayLog();
+        const foods = (log.foodLog || []);
+        const wrap = document.getElementById('todayFoodList');
+        if (!foods.length) { wrap.innerHTML = '<div class="empty">Пока пусто.</div>'; return; }
+        let html = '';
+        foods.slice().reverse().forEach(e => {
+            html += '<div class="food-row"><div class="food-row-info"><span class="food-name">' + esc(e.name) + '</span>'
+                + '<span class="food-kcal">' + e.grams + ' г · ' + e.kcal + ' ккал</span></div>'
+                + '<button class="ghost-btn" data-action="del-food" data-id="' + esc(e.id) + '" title="Удалить">×</button></div>';
+        });
+        wrap.innerHTML = html;
+    }
+
+    function foodEntryLineHtml(e) {
+        return '<div class="food-log-row">'
+            + '<div class="food-log-info"><span class="food-log-name">' + esc(e.name) + ' — ' + e.grams + ' г · ' + e.kcal + ' ккал</span>'
+            + '<span class="food-log-macros">Б ' + e.protein + ' / Ж ' + e.fat + ' / У ' + e.carbs + ' / Сахар ' + e.sugar + '</span></div>'
+            + '<button class="ghost-btn" data-action="del-food" data-id="' + esc(e.id) + '" title="Удалить">×</button>'
+            + '</div>';
+    }
+
+    async function renderFoodLogBlock() {
+        const log = await getTodayLog();
+        const items = log.foodLog || [];
+        document.getElementById('foodLogMeta').textContent = items.length;
+        const wrap = document.getElementById('foodLogList');
+        if (!items.length) {
+            wrap.innerHTML = '<div class="empty">Сегодня пока ничего не съедено.</div>';
+            return;
+        }
+        let html = '';
+        items.slice().reverse().forEach(e => { html += foodEntryLineHtml(e); });
         wrap.innerHTML = html;
     }
 
@@ -2127,16 +2960,19 @@
 
     function renderWorkoutBlockHtml(w) {
         let exHtml = '';
-        (w.exercises || []).forEach(e => {
-            exHtml += '<div class="workout-ex"><span class="w-name">' + esc(e.exercise) + '</span>'
+        (w.exercises || []).forEach((e, i) => {
+            exHtml += '<div class="workout-ex"><div class="workout-ex-head"><span class="w-name">' + esc(e.exercise) + '</span>'
+                + '<button class="ghost-btn" data-action="del-workout-ex" data-wid="' + esc(w.id) + '" data-idx="' + i + '" title="Удалить упражнение">×</button></div>'
                 + setsBodyHtml(e.sets) + '</div>';
         });
-        (w.cardio || []).forEach(c => {
-            exHtml += '<div class="workout-ex">' + cardioLineHtml(c) + '</div>';
+        (w.cardio || []).forEach((c, i) => {
+            exHtml += '<div class="workout-ex"><div class="workout-ex-head"><span class="w-name" style="color:var(--muted)">' + esc(c.type) + '</span>'
+                + '<button class="ghost-btn" data-action="del-workout-cardio" data-wid="' + esc(w.id) + '" data-idx="' + i + '" title="Удалить кардио">×</button></div>'
+                + '<div class="set-line cardio-line">' + formatDuration(c.duration) + (c.distance != null ? ' · ' + c.distance + ' км' : '') + '</div></div>';
         });
         return '<div class="session-item"><div class="top"><span class="ex">Тренировка</span><span class="dt">' + fmtDate(w.date || dateKey(new Date(w.ts))) + ' · ' + formatDuration(w.duration) + '</span></div>'
             + exHtml
-            + '<div style="margin-top:8px;text-align:right"><button class="ghost-btn" data-action="del-workout" data-id="' + esc(w.id) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div></div>';
+            + '<div style="margin-top:8px;text-align:right"><button class="ghost-btn" data-action="del-workout" data-id="' + esc(w.id) + '" title="Удалить тренировку"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div></div>';
     }
 
     async function renderSessions() {
@@ -2200,8 +3036,8 @@
         const duration = Math.max(0, Math.round((endedAt - startedAt) / 1000));
         const sLinked = (await all('sessions')).filter(s => s.sessionId === sid).sort((a, b) => (a.ts || 0) - (b.ts || 0));
         const cLinked = (await all('cardio')).filter(c => c.sessionId === sid).sort((a, b) => (a.ts || 0) - (b.ts || 0));
-        const exercises = sLinked.map(s => ({ exercise: s.exercise, sets: s.sets || [] }));
-        const cardio = cLinked.map(c => ({ type: c.type, duration: c.duration, distance: c.distance }));
+        const exercises = sLinked.map(s => ({ sid: s.id, exercise: s.exercise, sets: s.sets || [] }));
+        const cardio = cLinked.map(c => ({ id: c.id, type: c.type, duration: c.duration, distance: c.distance }));
         const hasContent = exercises.length > 0 || cardio.length > 0;
         if (hasContent || duration >= 30) {
             await put('workouts', { id: sid, ts: endedAt, date: dateKey(new Date(startedAt)), startedAt, endedAt, duration, exercises, cardio });
@@ -2224,9 +3060,10 @@
         renderSetList();
         await renderSessions();
         await renderCardioHistory();
+        await renderGenderWidgets();
         await refreshStreak();
-        const names = [...new Set((await all('sessions')).map(s => s.exercise).filter(Boolean))];
-        document.getElementById('exerciseList').innerHTML = names.map(n => '<option value="' + esc(n) + '"></option>').join('');
+        customExercises = await all('exercises');
+        renderExerciseResults();
     }
 
     function cardioTick() {
@@ -2348,6 +3185,8 @@
             { key: 'weight', label: 'Вес', unit: 'кг' },
             { key: 'waist', label: 'Талия', unit: 'см' },
             { key: 'chest', label: 'Грудь', unit: 'см' },
+            { key: 'shoulders', label: 'Плечи', unit: 'см' },
+            { key: 'biceps', label: 'Бицепс', unit: 'см' },
             { key: 'arm', label: 'Рука', unit: 'см' }
         ];
         let sum = '<div class="grid-2">';
@@ -2370,9 +3209,16 @@
                 const txt = dv == null ? '—' : (dv > 0 ? '+' : '') + dv;
                 return '<b>' + (m[met.key] != null ? m[met.key] : '—') + '</b><span class="delta-badge ' + cls + '" style="margin-left:4px">' + txt + '</span>';
             });
-            html += '<div class="measure-item"><span class="dt">' + fmtDate(dateKey(new Date(m.ts))) + '</span><div class="vals">'
-                + '<div>Вес ' + parts[0] + '<span class="sep">|</span>Талия ' + parts[1] + '</div>'
-                + '<div style="margin-top:2px">Грудь ' + parts[2] + '<span class="sep">|</span>Рука ' + parts[3] + '</div></div>'
+            let rowsHtml = '';
+            for (let i = 0; i < metrics.length; i += 2) {
+                const a = metrics[i], b = metrics[i + 1];
+                let row = a.label + ' ' + parts[i];
+                if (b) row += '<span class="sep">|</span>' + b.label + ' ' + parts[i + 1];
+                rowsHtml += '<div' + (i > 0 ? ' style="margin-top:2px"' : '') + '>' + row + '</div>';
+            }
+            const retention = m.retention ? ' <span class="set-tag-badge" style="margin-left:6px">отёк</span>' : '';
+            html += '<div class="measure-item"><span class="dt">' + fmtDate(dateKey(new Date(m.ts))) + retention + '</span><div class="vals">'
+                + rowsHtml + '</div>'
                 + '<button class="ghost-btn" data-action="del-measure" data-id="' + esc(m.id) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>';
         });
         wrap.innerHTML = html;
@@ -2398,8 +3244,10 @@
                 const isBefore = p.id === baBeforeId;
                 const isAfter = p.id === baAfterId;
                 html += '<div class="photo-cell"><img src="' + objectUrl(p.blob) + '" alt="">'
+                    + '<button class="photo-del-btn" data-action="del-photo" data-id="' + esc(p.id) + '" title="Удалить фото">'
+                    + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>'
                     + '<div class="ba-tags">' + (isBefore ? '<span class="ba-tag before">До</span>' : '') + (isAfter ? '<span class="ba-tag after">После</span>' : '') + '</div>'
-                    + '<div class="cap">' + fmtDate(dateKey(new Date(p.ts))) + (p.weight != null ? ' · ' + p.weight + ' кг' : '') + '</div></div>';
+                    + '<div class="cap">' + fmtDate(dateKey(new Date(p.ts))) + (p.weight != null ? ' · ' + p.weight + ' кг' : '') + (p.retention ? ' · отёк' : '') + '</div></div>';
             });
             grid.innerHTML = html;
         }
@@ -2444,7 +3292,12 @@
 
     async function renderProgress() {
         document.getElementById('mDate').value = dateKey();
+        const log = await getTodayLog();
+        const retentionRow = document.getElementById('mRetentionRow');
+        if (retentionRow) retentionRow.hidden = gender !== 'female';
+        document.getElementById('mRetention').checked = !!(gender === 'female' && log.retention);
         await renderMeasurements();
+        await renderBodyCalc();
         await renderPhotos();
     }
 
@@ -2513,13 +3366,17 @@
         if (dayWorkouts.length) {
             html += '<div class="detail-block"><h4>Тренировки</h4>';
             dayWorkouts.forEach(w => {
-                html += '<div class="detail-ex"><span class="name">Тренировка</span><span class="dt">' + formatDuration(w.duration) + '</span></div>';
-                (w.exercises || []).forEach(e => {
-                    html += '<div class="detail-ex"><span class="name" style="padding-left:8px">' + esc(e.exercise) + '</span><span class="dt">' + statsText(e.sets) + '</span></div>'
-                        + '<div style="padding-left:8px;margin-bottom:8px">' + (e.sets || []).map((st, i) => setLineHtml(st, i)).join('') + '</div>';
+                html += '<div class="detail-ex"><span class="name">Тренировка</span><span class="dt" style="display:inline-flex;align-items:center;gap:8px">' + formatDuration(w.duration)
+                    + '<button class="ghost-btn" data-action="del-workout" data-id="' + esc(w.id) + '" title="Удалить тренировку">×</button></span></div>';
+                (w.exercises || []).forEach((e, i) => {
+                    html += '<div class="detail-ex"><span class="name" style="padding-left:8px">' + esc(e.exercise) + '</span><span class="dt" style="display:inline-flex;align-items:center;gap:8px">' + statsText(e.sets)
+                        + '<button class="ghost-btn" data-action="del-workout-ex" data-wid="' + esc(w.id) + '" data-idx="' + i + '" title="Удалить упражнение">×</button></span></div>'
+                        + '<div style="padding-left:8px;margin-bottom:8px">' + (e.sets || []).map((st, si) => setLineHtml(st, si)).join('') + '</div>';
                 });
-                (w.cardio || []).forEach(c => {
-                    html += '<div style="padding-left:8px;margin-bottom:8px">' + cardioLineHtml(c) + '</div>';
+                (w.cardio || []).forEach((c, i) => {
+                    html += '<div style="padding-left:8px;margin-bottom:8px;display:flex;align-items:center;gap:8px">'
+                        + '<div style="flex:1">' + cardioLineHtml(c) + '</div>'
+                        + '<button class="ghost-btn" data-action="del-workout-cardio" data-wid="' + esc(w.id) + '" data-idx="' + i + '" title="Удалить кардио">×</button></div>';
                 });
             });
             html += '</div>';
@@ -2528,7 +3385,8 @@
         if (daySessions.length) {
             html += '<div class="detail-block"><h4>Силовые</h4>';
             daySessions.forEach(s => {
-                html += '<div class="detail-ex"><span class="name">' + esc(s.exercise) + '</span><span class="dt">' + statsText(s.sets) + '</span></div>'
+                html += '<div class="detail-ex"><span class="name">' + esc(s.exercise) + '</span><span class="dt" style="display:inline-flex;align-items:center;gap:8px">' + statsText(s.sets)
+                    + '<button class="ghost-btn" data-action="del-session" data-id="' + esc(s.id) + '" title="Удалить упражнение">×</button></span></div>'
                     + '<div style="margin:0 0 10px">' + (s.sets || []).map((st, i) => setLineHtml(st, i)).join('') + '</div>';
             });
             html += '</div>';
@@ -2537,7 +3395,8 @@
         if (dayCardio.length) {
             html += '<div class="detail-block"><h4>Кардио</h4>';
             dayCardio.forEach(c => {
-                html += cardioLineHtml(c);
+                html += '<div style="display:flex;align-items:center;gap:8px"><div style="flex:1">' + cardioLineHtml(c) + '</div>'
+                    + '<button class="ghost-btn" data-action="del-cardio" data-id="' + esc(c.id) + '" title="Удалить кардио">×</button></div>';
             });
             html += '</div>';
         }
@@ -2561,6 +3420,17 @@
             }
             html += '</div>';
         }
+
+        const dayFoods = (log && Array.isArray(log.foodLog)) ? log.foodLog : [];
+        html += '<div class="detail-block">'
+            + '<button class="collap-head" data-action="toggle-collapse" data-target="calFoodBody">'
+            + '<span class="collap-title">Съеденные блюда / Продукты</span>'
+            + '<span class="collap-meta">' + dayFoods.length + '</span>'
+            + '<span class="collap-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>'
+            + '</button>'
+            + '<div class="collap-body" id="calFoodBody" hidden>'
+            + (dayFoods.length ? dayFoods.slice().reverse().map(foodEntryLineHtml).join('') : '<div class="empty">Записи о блюдах за этот день отсутствуют</div>')
+            + '</div></div>';
 
         if (!html) {
             html = '<div class="empty">Нет записей за этот день.</div>';
@@ -2679,8 +3549,13 @@
             document.getElementById('gCalories').value = goals.calories;
             document.getElementById('gFat').value = goals.fat;
             document.getElementById('gCarbs').value = goals.carbs;
+            document.getElementById('gSugar').value = goals.sugar;
             document.getElementById('gWater').value = goals.water;
             syncMacroCheckboxes();
+            syncGenderToggle();
+            document.getElementById('pAge').value = profile.age;
+            document.getElementById('pHeight').value = profile.height;
+            updateGoalsApplyButton();
             openModal('modalSettings');
         });
 
@@ -2717,6 +3592,74 @@
         document.getElementById('btnStartSession').addEventListener('click', startSession);
         document.getElementById('btnEndSession').addEventListener('click', endSession);
 
+        document.getElementById('foodSearch').addEventListener('input', e => renderFoodList(e.target.value));
+        document.getElementById('foodWeight').addEventListener('input', updateFoodPreview);
+
+        document.querySelectorAll('#foodTabs button').forEach(b => {
+            b.addEventListener('click', () => {
+                document.querySelectorAll('#foodTabs button').forEach(x => x.classList.remove('active'));
+                b.classList.add('active');
+                const tab = b.dataset.ftab;
+                document.getElementById('foodProductsPane').hidden = tab !== 'products';
+                document.getElementById('foodMealsPane').hidden = tab !== 'meals';
+                if (tab === 'meals') renderMeals();
+            });
+        });
+
+        document.getElementById('mlSearch').addEventListener('input', e => renderMealFoodList(e.target.value));
+
+        document.querySelectorAll('#exerciseFilters button').forEach(b => {
+            b.addEventListener('click', () => {
+                exFilter = b.dataset.filter;
+                document.querySelectorAll('#exerciseFilters button').forEach(x => x.classList.remove('active'));
+                b.classList.add('active');
+                renderExerciseResults();
+            });
+        });
+        document.getElementById('exerciseInput').addEventListener('input', renderExerciseResults);
+
+        (function initExFilters() {
+            const bar = document.getElementById('exerciseFilters');
+            if (!bar) return;
+            const updateFade = () => {
+                bar.classList.toggle('ex-more', bar.scrollWidth > bar.clientWidth + 4);
+            };
+            bar.addEventListener('scroll', updateFade);
+            bar.addEventListener('wheel', e => {
+                if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) bar.scrollLeft += e.deltaY;
+            }, { passive: true });
+            window.addEventListener('resize', updateFade);
+            updateFade();
+        })();
+
+        document.querySelectorAll('#genderToggle button').forEach(b => {
+            b.addEventListener('click', () => {
+                gender = b.dataset.gender;
+                syncGenderToggle();
+            });
+        });
+        ['gProtein', 'gCalories', 'gFat', 'gCarbs', 'gSugar', 'gWater'].forEach(id => {
+            document.getElementById(id).addEventListener('input', resetGoalsApplied);
+        });
+        document.getElementById('cAge').addEventListener('input', updateCalcResult);
+        document.getElementById('cHeight').addEventListener('input', updateCalcResult);
+        document.getElementById('cWeight').addEventListener('input', () => { updateCalcResult(); });
+        document.getElementById('cActivity').addEventListener('change', updateCalcResult);
+        document.getElementById('cGoal').addEventListener('change', updateCalcResult);
+        document.getElementById('fNeck').addEventListener('input', updateFatResult);
+        document.getElementById('fWaist').addEventListener('input', updateFatResult);
+        document.getElementById('fHip').addEventListener('input', updateFatResult);
+        document.getElementById('liftWeight').addEventListener('input', updateLiftResult);
+        document.getElementById('liftReps').addEventListener('input', updateLiftResult);
+
+        document.getElementById('cycleDay').addEventListener('change', saveCycleWidget);
+        document.getElementById('cyclePhase').addEventListener('change', saveCycleWidget);
+        document.getElementById('cycleNote').addEventListener('change', saveCycleWidget);
+        document.getElementById('retentionCheck').addEventListener('change', saveCycleWidget);
+        document.querySelectorAll('.micro-check').forEach(cb => {
+            cb.addEventListener('change', () => saveCycleWidget());
+        });
+
         document.getElementById('exerciseInput').addEventListener('change', autoFillPrevious);
         document.getElementById('exerciseInput').addEventListener('blur', autoFillPrevious);
         document.getElementById('btnAddSet').addEventListener('click', addPendingSet);
@@ -2748,20 +3691,29 @@
             const weight = parseFloat(document.getElementById('mWeight').value);
             const waist = parseFloat(document.getElementById('mWaist').value);
             const chest = parseFloat(document.getElementById('mChest').value);
+            const shoulders = parseFloat(document.getElementById('mShoulders').value);
+            const biceps = parseFloat(document.getElementById('mBiceps').value);
             const arm = parseFloat(document.getElementById('mArm').value);
-            if ([weight, waist, chest, arm].every(isNaN)) { toast('Заполните хотя бы один замер'); return; }
+            if ([weight, waist, chest, shoulders, biceps, arm].every(isNaN)) { toast('Заполните хотя бы один замер'); return; }
             const ts = new Date(d + 'T12:00:00').getTime();
+            const retention = document.getElementById('mRetention').checked;
             await put('measurements', {
                 id: uid(), ts, date: d,
                 weight: isNaN(weight) ? null : weight,
                 waist: isNaN(waist) ? null : waist,
                 chest: isNaN(chest) ? null : chest,
-                arm: isNaN(arm) ? null : arm
+                shoulders: isNaN(shoulders) ? null : shoulders,
+                biceps: isNaN(biceps) ? null : biceps,
+                arm: isNaN(arm) ? null : arm,
+                retention: !!retention
             });
             document.getElementById('mWeight').value = '';
             document.getElementById('mWaist').value = '';
             document.getElementById('mChest').value = '';
+            document.getElementById('mShoulders').value = '';
+            document.getElementById('mBiceps').value = '';
             document.getElementById('mArm').value = '';
+            document.getElementById('mRetention').checked = false;
             await renderProgress();
             toast('Замер сохранён');
         });
@@ -2772,7 +3724,8 @@
             try {
                 const blob = await compressImage(file);
                 const weight = parseFloat(document.getElementById('mWeight').value);
-                await put('photos', { id: uid(), ts: Date.now(), date: dateKey(), weight: isNaN(weight) ? null : weight, blob });
+                const todayLog = await getTodayLog();
+                await put('photos', { id: uid(), ts: Date.now(), date: dateKey(), weight: isNaN(weight) ? null : weight, retention: !!(gender === 'female' && todayLog.retention), blob });
                 if (photoCache.length === 0) baBeforeId = null;
                 await renderPhotos();
                 toast('Фото добавлено');
@@ -2808,6 +3761,153 @@
                 return;
             }
 
+            if (action === 'apply-gender-goals') {
+                if (!confirm('Перезаписать текущие цели рекомендуемыми для выбранного пола?')) return;
+                const rec = GENDER_RECOMMENDATIONS[gender] || GENDER_RECOMMENDATIONS.unspecified;
+                goals = Object.assign({}, goals, rec.goals);
+                document.getElementById('gProtein').value = goals.protein;
+                document.getElementById('gCalories').value = goals.calories;
+                document.getElementById('gFat').value = goals.fat;
+                document.getElementById('gCarbs').value = goals.carbs;
+                document.getElementById('gSugar').value = goals.sugar;
+                document.getElementById('gWater').value = goals.water;
+                await saveSettings();
+                await renderToday();
+                goalsApplied = true;
+                updateGoalsApplyButton();
+                toast('Рекомендации применены');
+                return;
+            }
+
+            if (action === 'toggle-activity-help') {
+                const el = document.getElementById('activityHelp');
+                el.hidden = !el.hidden;
+                return;
+            }
+
+            if (action === 'open-food') {
+                customFoods = await all('foods');
+                selectedFood = null;
+                document.getElementById('foodSearch').value = '';
+                document.getElementById('foodSelectedBox').style.display = 'none';
+                document.getElementById('foodWeight').value = '100';
+                document.getElementById('customFoodForm').hidden = true;
+                document.getElementById('foodPreview').innerHTML = '';
+                renderFoodList('');
+                await renderTodayFoodList();
+                await renderMeals();
+                document.querySelectorAll('#foodTabs button').forEach(x => x.classList.remove('active'));
+                document.querySelector('#foodTabs button[data-ftab="products"]').classList.add('active');
+                document.getElementById('foodProductsPane').hidden = false;
+                document.getElementById('foodMealsPane').hidden = true;
+                openModal('modalFood');
+                return;
+            }
+
+            if (action === 'select-food') {
+                const idx = parseInt(el.dataset.index, 10);
+                const f = foodListCache[idx];
+                if (f) selectFood(f);
+                return;
+            }
+
+            if (action === 'clear-food') {
+                selectedFood = null;
+                document.getElementById('foodSelectedBox').style.display = 'none';
+                document.getElementById('foodPreview').innerHTML = '';
+                return;
+            }
+
+            if (action === 'food-portion') {
+                const p = el.dataset.portion;
+                let v;
+                if (p === 'default') {
+                    v = (selectedFood && selectedFood.defaultPortionGrams) ? selectedFood.defaultPortionGrams : 100;
+                } else {
+                    v = parseInt(p, 10);
+                }
+                document.getElementById('foodWeight').value = v;
+                updateFoodPreview();
+                return;
+            }
+
+            if (action === 'add-food') {
+                const f = selectedFood;
+                if (!f) { toast('Выберите продукт'); return; }
+                const g = parseFloat(document.getElementById('foodWeight').value);
+                if (isNaN(g) || g <= 0) { toast('Укажите вес'); return; }
+                const k = g / 100;
+                const kcal = Math.round(f.kcal * k);
+                const protein = round1(f.protein * k);
+                const fat = round1(f.fat * k);
+                const carbs = round1(f.carbs * k);
+                const sugar = round1(f.sugar * k);
+                const ev = { id: uid(), name: f.name, grams: g, kcal: kcal, protein: protein, fat: fat, carbs: carbs, sugar: sugar, timestamp: Date.now() };
+                await mutateToday(log => {
+                    log.protein = round1((log.protein || 0) + protein);
+                    log.fat = round1((log.fat || 0) + fat);
+                    log.carbs = round1((log.carbs || 0) + carbs);
+                    log.calories = round1((log.calories || 0) + kcal);
+                    log.sugar = round1((log.sugar || 0) + sugar);
+                    log.foodLog = log.foodLog || [];
+                    log.foodLog.push(ev);
+                });
+                await renderToday();
+                await renderTodayFoodList();
+                closeModal('modalFood');
+                toast(f.name + ' добавлено');
+                return;
+            }
+
+            if (action === 'del-food') {
+                await mutateToday(log => {
+                    const ev = (log.foodLog || []).find(e => e.id === id);
+                    if (ev) {
+                        log.protein = Math.max(0, round1((log.protein || 0) - (ev.protein || 0)));
+                        log.fat = Math.max(0, round1((log.fat || 0) - (ev.fat || 0)));
+                        log.carbs = Math.max(0, round1((log.carbs || 0) - (ev.carbs || 0)));
+                        log.calories = Math.max(0, round1((log.calories || 0) - (ev.kcal || 0)));
+                        log.sugar = Math.max(0, round1((log.sugar || 0) - (ev.sugar || 0)));
+                        log.foodLog = (log.foodLog || []).filter(e => e.id !== id);
+                    }
+                });
+                await renderToday();
+                await renderTodayFoodList();
+                await renderCalendar();
+                return;
+            }
+
+            if (action === 'toggle-custom-food') {
+                const form = document.getElementById('customFoodForm');
+                form.hidden = !form.hidden;
+                return;
+            }
+
+            if (action === 'save-custom-food') {
+                const name = document.getElementById('cfName').value.trim();
+                if (!name) { toast('Введите название'); return; }
+                const kcal = parseFloat(document.getElementById('cfKcal').value) || 0;
+                const protein = parseFloat(document.getElementById('cfProtein').value) || 0;
+                const fat = parseFloat(document.getElementById('cfFat').value) || 0;
+                const carbs = parseFloat(document.getElementById('cfCarbs').value) || 0;
+                const sugar = parseFloat(document.getElementById('cfSugar').value) || 0;
+                const portion = parseFloat(document.getElementById('cfPortion').value);
+                await put('foods', { id: uid(), name: name, kcal: kcal, protein: protein, fat: fat, carbs: carbs, sugar: sugar, defaultPortionGrams: isNaN(portion) ? null : portion });
+                customFoods = await all('foods');
+                ['cfName', 'cfKcal', 'cfProtein', 'cfFat', 'cfCarbs', 'cfSugar', 'cfPortion'].forEach(fid => { document.getElementById(fid).value = ''; });
+                document.getElementById('customFoodForm').hidden = true;
+                renderFoodList(document.getElementById('foodSearch').value);
+                toast('Продукт сохранён');
+                return;
+            }
+
+            if (action === 'del-custom-food') {
+                await del('foods', id);
+                customFoods = await all('foods');
+                renderFoodList(document.getElementById('foodSearch').value);
+                return;
+            }
+
             if (action === 'toggle-collapse') {
                 const target = document.getElementById(el.dataset.target);
                 if (target) {
@@ -2840,10 +3940,35 @@
                 return;
             }
 
+            if (action === 'select-exercise') {
+                document.getElementById('exerciseInput').value = el.dataset.name;
+                document.getElementById('exerciseResults').innerHTML = '';
+                document.getElementById('btnAddCustomExercise').hidden = true;
+                autoFillPrevious();
+                return;
+            }
+
+            if (action === 'add-custom-exercise') {
+                const name = document.getElementById('exerciseInput').value.trim();
+                if (!name) return;
+                const exists = customExercises.some(e => (e.name || '').toLowerCase() === name.toLowerCase());
+                if (!exists) {
+                    const group = (exFilter !== 'all' && exFilter !== 'arms') ? exFilter : 'other';
+                    await put('exercises', { id: uid(), name: name, group: group });
+                    customExercises = await all('exercises');
+                }
+                document.getElementById('exerciseResults').innerHTML = '';
+                document.getElementById('btnAddCustomExercise').hidden = true;
+                autoFillPrevious();
+                toast('Упражнение добавлено');
+                return;
+            }
+
             if (action === 'macro') {
                 const macro = el.dataset.macro;
                 const val = parseInt(el.dataset.val, 10);
                 await mutateToday(log => { log[macro] = (log[macro] || 0) + val; });
+                lastMacroOp = { field: macro, amount: val };
                 await renderToday();
                 return;
             }
@@ -2851,6 +3976,7 @@
             if (action === 'water') {
                 const val = parseInt(el.dataset.val, 10);
                 await mutateToday(log => { log.water = (log.water || 0) + val; });
+                lastMacroOp = { field: 'water', amount: val };
                 await renderToday();
                 return;
             }
@@ -2862,6 +3988,7 @@
                 if (isNaN(val) || val <= 0) { toast('Введите значение'); return; }
                 const rounded = Math.round(val * 10) / 10;
                 await mutateToday(log => { log[macro] = (log[macro] || 0) + rounded; });
+                lastMacroOp = { field: macro, amount: rounded };
                 input.value = '';
                 await renderToday();
                 return;
@@ -2873,8 +4000,19 @@
                 if (isNaN(val) || val <= 0) { toast('Введите значение'); return; }
                 const rounded = Math.round(val * 10) / 10;
                 await mutateToday(log => { log.water = (log.water || 0) + rounded; });
+                lastMacroOp = { field: 'water', amount: rounded };
                 input.value = '';
                 await renderToday();
+                return;
+            }
+
+            if (action === 'undo-last') {
+                if (!lastMacroOp) { toast('Нечего отменять'); return; }
+                const op = lastMacroOp;
+                lastMacroOp = null;
+                await mutateToday(log => { log[op.field] = Math.max(0, round1((log[op.field] || 0) - op.amount)); });
+                await renderToday();
+                toast('Отменено');
                 return;
             }
 
@@ -2899,24 +4037,62 @@
             if (action === 'take-meal') {
                 const meal = await get('meals', id);
                 if (!meal) return;
+                const t = mealTotals(meal);
+                const grams = Math.round(mealItems(meal).reduce((a, it) => a + (it.grams || 0), 0));
+                const ev = { id: uid(), name: meal.name, grams: grams, kcal: t.kcal, protein: t.protein, fat: t.fat, carbs: t.carbs, sugar: t.sugar, timestamp: Date.now() };
                 await mutateToday(log => {
-                    log.protein = (log.protein || 0) + (meal.protein || 0);
-                    log.calories = (log.calories || 0) + (meal.calories || 0);
-                    log.events = log.events || [];
-                    log.events.push({ type: 'meal', name: meal.name, ts: Date.now() });
+                    log.protein = round1((log.protein || 0) + t.protein);
+                    log.fat = round1((log.fat || 0) + t.fat);
+                    log.carbs = round1((log.carbs || 0) + t.carbs);
+                    log.calories = round1((log.calories || 0) + t.kcal);
+                    log.sugar = round1((log.sugar || 0) + t.sugar);
+                    log.foodLog = log.foodLog || [];
+                    log.foodLog.push(ev);
                 });
                 await renderToday();
+                await renderTodayFoodList();
                 toast(meal.name + ' добавлено');
                 return;
             }
 
             if (action === 'del-supp') { await del('supplements', id); await renderToday(); return; }
-            if (action === 'del-meal') { await del('meals', id); await renderToday(); return; }
+            if (action === 'del-meal') { await del('meals', id); await renderMeals(); return; }
             if (action === 'del-set') { pendingSets.splice(parseInt(el.dataset.idx, 10), 1); renderSetList(); return; }
-            if (action === 'del-session') { await del('sessions', id); await renderWorkouts(); await renderCalendar(); return; }
-            if (action === 'del-measure') { await del('measurements', id); await renderProgress(); return; }
-            if (action === 'del-cardio') { await del('cardio', id); await renderCardioHistory(); await renderCalendar(); return; }
+            if (action === 'del-session') {
+                if (!confirm('Удалить это упражнение?')) return;
+                await del('sessions', id);
+                await renderWorkouts();
+                await renderCalendar();
+                return;
+            }
+
+            if (action === 'del-measure') {
+                if (!confirm('Удалить этот замер?')) return;
+                await del('measurements', id);
+                await renderProgress();
+                return;
+            }
+
+            if (action === 'del-cardio') {
+                if (!confirm('Удалить это кардио?')) return;
+                await del('cardio', id);
+                await renderCardioHistory();
+                await renderCalendar();
+                return;
+            }
+
+            if (action === 'del-photo') {
+                if (!confirm('Удалить это фото?')) return;
+                await del('photos', id);
+                if (baBeforeId === id) baBeforeId = null;
+                if (baAfterId === id) baAfterId = null;
+                await renderPhotos();
+                toast('Фото удалено');
+                return;
+            }
+
             if (action === 'del-workout') {
+                if (!confirm('Удалить всю тренировку?')) return;
                 const linkedSessions = (await all('sessions')).filter(s => s.sessionId === id);
                 const linkedCardio = (await all('cardio')).filter(c => c.sessionId === id);
                 for (const s of linkedSessions) await del('sessions', s.id);
@@ -2927,9 +4103,60 @@
                 return;
             }
 
+            if (action === 'del-workout-ex') {
+                const wid = el.dataset.wid;
+                const idx = parseInt(el.dataset.idx, 10);
+                const w = await get('workouts', wid);
+                if (!w) return;
+                const ex = (w.exercises || [])[idx];
+                if (!ex) return;
+                if (!confirm('Удалить упражнение «' + ex.exercise + '» из тренировки?')) return;
+                if (ex.sid) {
+                    await del('sessions', ex.sid);
+                } else {
+                    const linked = (await all('sessions')).filter(s => s.sessionId === wid && (s.exercise || '').toLowerCase() === (ex.exercise || '').toLowerCase());
+                    for (const s of linked) await del('sessions', s.id);
+                }
+                w.exercises = (w.exercises || []).filter((_, i) => i !== idx);
+                if (!w.exercises.length && !(w.cardio && w.cardio.length)) { await del('workouts', w.id); }
+                else { await put('workouts', w); }
+                await renderWorkouts();
+                await renderCalendar();
+                return;
+            }
+
+            if (action === 'del-workout-cardio') {
+                const wid = el.dataset.wid;
+                const idx = parseInt(el.dataset.idx, 10);
+                const w = await get('workouts', wid);
+                if (!w) return;
+                const cd = (w.cardio || [])[idx];
+                if (!cd) return;
+                if (!confirm('Удалить это кардио из тренировки?')) return;
+                if (cd.id) {
+                    await del('cardio', cd.id);
+                } else {
+                    const linked = (await all('cardio')).filter(c => c.sessionId === wid).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+                    if (linked[idx]) await del('cardio', linked[idx].id);
+                }
+                w.cardio = (w.cardio || []).filter((_, i) => i !== idx);
+                if (!(w.exercises && w.exercises.length) && !w.cardio.length) { await del('workouts', w.id); }
+                else { await put('workouts', w); }
+                await renderWorkouts();
+                await renderCalendar();
+                return;
+            }
+
             if (action === 'cal-prev') { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } await renderCalendar(); return; }
             if (action === 'cal-next') { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } await renderCalendar(); return; }
             if (action === 'cal-day') { calSelected = el.dataset.date; await renderCalendar(); return; }
+
+            if (action === 'add-shift-supp') {
+                await put('supplements', { id: uid(), ts: Date.now(), name: el.dataset.name, block: 'wake', stock: 30, lowThreshold: 5 });
+                await renderToday();
+                toast(el.dataset.name + ' добавлено в добавки');
+                return;
+            }
 
             if (action === 'open-add-supp') {
                 document.getElementById('suppModalTitle').textContent = 'Новая добавка';
@@ -2973,20 +4200,73 @@
 
             if (action === 'open-add-meal') {
                 document.getElementById('mlName').value = '';
-                document.getElementById('mlProtein').value = '';
-                document.getElementById('mlCalories').value = '';
+                document.getElementById('mlSearch').value = '';
+                document.getElementById('mlWeight').value = '100';
+                mlIngredientList = [];
+                mlSelectedFood = null;
+                renderMealFoodList('');
+                renderMealItems();
                 openModal('modalMeal');
+                return;
+            }
+
+            if (action === 'save-today-as-meal') {
+                const log = await getTodayLog();
+                const items = (log.foodLog || []).map(e => ({ name: e.name, grams: e.grams, kcal: e.kcal, protein: e.protein, fat: e.fat, carbs: e.carbs, sugar: e.sugar }));
+                if (!items.length) { toast('Сегодня нет съеденных блюд'); return; }
+                const name = prompt('Название шаблона:', 'Блюдо ' + dateKey());
+                if (!name || !name.trim()) return;
+                await put('meals', { id: uid(), ts: Date.now(), name: name.trim(), items: items });
+                await renderMeals();
+                toast('Шаблон сохранён');
+                return;
+            }
+
+            if (action === 'select-meal-food') {
+                const idx = parseInt(el.dataset.index, 10);
+                const f = mlListCache[idx];
+                if (f) {
+                    mlSelectedFood = f;
+                    document.getElementById('mlWeight').value = f.defaultPortionGrams || 100;
+                }
+                return;
+            }
+
+            if (action === 'add-meal-ingredient') {
+                const f = mlSelectedFood;
+                if (!f) { toast('Выберите ингредиент из списка'); return; }
+                const g = parseFloat(document.getElementById('mlWeight').value);
+                if (isNaN(g) || g <= 0) { toast('Укажите вес'); return; }
+                const k = g / 100;
+                mlIngredientList.push({
+                    name: f.name, grams: g,
+                    kcal: Math.round(f.kcal * k),
+                    protein: round1(f.protein * k),
+                    fat: round1(f.fat * k),
+                    carbs: round1(f.carbs * k),
+                    sugar: round1(f.sugar * k)
+                });
+                mlSelectedFood = null;
+                document.getElementById('mlSearch').value = '';
+                renderMealFoodList('');
+                renderMealItems();
+                return;
+            }
+
+            if (action === 'remove-meal-ingredient') {
+                const idx = parseInt(el.dataset.index, 10);
+                mlIngredientList.splice(idx, 1);
+                renderMealItems();
                 return;
             }
 
             if (action === 'save-meal') {
                 const name = document.getElementById('mlName').value.trim();
-                const protein = parseInt(document.getElementById('mlProtein').value, 10) || 0;
-                const calories = parseInt(document.getElementById('mlCalories').value, 10) || 0;
                 if (!name) { toast('Введите название'); return; }
-                await put('meals', { id: uid(), ts: Date.now(), name, protein, calories });
+                if (!mlIngredientList.length) { toast('Добавьте хотя бы один ингредиент'); return; }
+                await put('meals', { id: uid(), ts: Date.now(), name: name, items: mlIngredientList.slice() });
                 closeModal('modalMeal');
-                await renderToday();
+                await renderMeals();
                 toast('Шаблон сохранён');
                 return;
             }
@@ -2998,17 +4278,21 @@
                 goals.calories = parseInt(document.getElementById('gCalories').value, 10) || 0;
                 goals.fat = parseInt(document.getElementById('gFat').value, 10) || 0;
                 goals.carbs = parseInt(document.getElementById('gCarbs').value, 10) || 0;
+                goals.sugar = parseInt(document.getElementById('gSugar').value, 10) || 0;
                 goals.water = parseInt(document.getElementById('gWater').value, 10) || 0;
+                profile.age = parseInt(document.getElementById('pAge').value, 10) || 30;
+                profile.height = parseInt(document.getElementById('pHeight').value, 10) || 175;
                 await saveSettings();
                 closeModal('modalSettings');
                 await renderToday();
+                await renderGenderWidgets();
                 toast('Настройки сохранены');
                 return;
             }
 
             if (action === 'reset-day') {
                 const key = dateKey();
-                await put('logs', { id: key, protein: 0, calories: 0, fat: 0, carbs: 0, water: 0, events: [] });
+                await put('logs', { id: key, protein: 0, calories: 0, fat: 0, carbs: 0, sugar: 0, water: 0, events: [], foodLog: [] });
                 closeModal('modalSettings');
                 await renderToday();
                 toast('День сброшен');
